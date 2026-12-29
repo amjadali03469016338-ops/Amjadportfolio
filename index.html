@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#040605">
+    <meta name="theme-color" content="#1F4F42">
 
     <title>Amjad Ali — Graphic Designer &amp; Full Stack Web Developer</title>
     <meta name="description"
@@ -25,12 +25,9 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Sora:wght@300;400;500&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -38,20 +35,6 @@
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- ============================ ATMOSPHERE ============================ -->
-    <div class="atmos" aria-hidden="true">
-        <canvas id="bg-canvas"></canvas>
-        <div class="atmos__dof"></div>
-        <div class="atmos__grain"></div>
-        <div class="atmos__vig"></div>
-    </div>
-
-    <!-- ============================ CURSOR ============================ -->
-    <div class="cursor" id="cursor" aria-hidden="true">
-        <div class="cursor__ring" id="cursorRing"><span class="cursor__label" id="cursorLabel">View</span></div>
-        <div class="cursor__dot" id="cursorDot"></div>
-    </div>
 
     <!-- ============================ NAVBAR ============================ -->
     <header class="nav" id="nav">
@@ -63,6 +46,7 @@
             <nav class="nav__links" id="navLinks" aria-label="Primary">
                 <a href="#hero" class="nav__link is-active" data-cursor="link">Home</a>
                 <a href="#about" class="nav__link" data-cursor="link">About</a>
+                <a href="#experience" class="nav__link" data-cursor="link">Experience</a>
                 <a href="#skills" class="nav__link" data-cursor="link">Skills</a>
                 <a href="#services" class="nav__link" data-cursor="link">Services</a>
                 <a href="#projects" class="nav__link" data-cursor="link">Projects</a>
@@ -84,10 +68,11 @@
     <div class="nav__drawer" id="drawer" aria-hidden="true">
         <a href="#hero" data-drawer-link><span>01</span>Home</a>
         <a href="#about" data-drawer-link><span>02</span>About</a>
-        <a href="#skills" data-drawer-link><span>03</span>Skills</a>
-        <a href="#services" data-drawer-link><span>04</span>Services</a>
-        <a href="#projects" data-drawer-link><span>05</span>Projects</a>
-        <a href="#contact" data-drawer-link><span>06</span>Contact</a>
+        <a href="#experience" data-drawer-link><span>03</span>Experience</a>
+        <a href="#skills" data-drawer-link><span>04</span>Skills</a>
+        <a href="#services" data-drawer-link><span>05</span>Services</a>
+        <a href="#projects" data-drawer-link><span>06</span>Projects</a>
+        <a href="#contact" data-drawer-link><span>07</span>Contact</a>
     </div>
 
     <main class="shell" id="main">
@@ -144,8 +129,8 @@
                             <span class="prism__cap prism__cap--top"></span>
                             <span class="prism__cap prism__cap--bot"></span>
                             <span class="prism__core">
-                                <img src="assets/img/hero.webp" alt="" width="1086" height="1448" fetchpriority="high"
-                                    decoding="async">
+                                <img src="assets/img/hero.webp" srcset="assets/img/responsive/hero-480.webp 480w, assets/img/responsive/hero-720.webp 720w, assets/img/hero.webp 1086w"
+                                    sizes="220px" alt="" width="1086" height="1448" fetchpriority="high" decoding="async">
                             </span>
                         </div>
 
@@ -205,8 +190,9 @@
                 <div class="about__grid">
                     <div class="about__figure reveal reveal--left">
                         <figure class="portrait" data-tilt data-depth="5">
-                            <img class="portrait__img" src="assets/img/about.webp" alt="Amjad Ali" width="1086"
-                                height="1448" loading="lazy" decoding="async">
+                            <img class="portrait__img" src="assets/img/about.webp"
+                                srcset="assets/img/responsive/about-480.webp 480w, assets/img/responsive/about-640.webp 640w, assets/img/responsive/about-860.webp 860w, assets/img/about.webp 1086w"
+                                sizes="(max-width: 680px) calc(100vw - 40px), 430px" alt="Amjad Ali" width="1086" height="1448" loading="lazy" decoding="async">
                         </figure>
                         <div class="chip">
                             <b>5+</b>
@@ -306,11 +292,141 @@
             </div>
         </section>
 
+        <!-- ============================ EXPERIENCE ============================ -->
+        <section id="experience" class="section studio">
+            <div class="section__inner">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--center">02 / Experience</p>
+                    <h2>Building with<br><span class="studio__accent">HESODEVIX Studio.</span></h2>
+                    <p class="lead">
+                        My work brings full stack web development and graphic design together to support the
+                        studio's digital and creative projects.
+                    </p>
+                    <div class="rule"></div>
+                </div>
+
+                <div class="studio__profile reveal">
+                    <div class="studio__brand">
+                        <div class="studio__logo">
+                            <img src="assets/img/hesodevix-studio-logo.png" alt="HESODEVIX Studio logo"
+                                width="773" height="768" loading="lazy" decoding="async">
+                        </div>
+                        <p class="studio__caption">Company profile</p>
+                    </div>
+                    <div class="studio__intro">
+                        <p class="eyebrow">HESODEVIX STUDIO</p>
+                        <h3>Creative design. Thoughtful technology.</h3>
+                        <p>
+                            HESODEVIX Studio works across web, software and visual design. I contribute to the
+                            studio as a Full Stack Web Developer and Graphic Designer, helping deliver both
+                            functional digital products and polished creative work.
+                        </p>
+                        <div class="studio__roles" aria-label="My roles at HESODEVIX Studio">
+                            <span>Full Stack Web Developer</span>
+                            <span>Graphic Designer</span>
+                        </div>
+                        <a class="studio__website" href="https://hesodevixstudio.com" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit company website
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="studio__services-head reveal">
+                    <p class="wall__group">WHAT THE STUDIO DOES</p>
+                    <h3>Services &amp; capabilities</h3>
+                </div>
+                <div class="studio__services">
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+                        </span>
+                        <h4>Website Development</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.7 7.7 4.4 7.7-4.4M12 21v-8.9"/></svg>
+                        </span>
+                        <h4>Custom Software Development</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h2m3 0h2m3 0h1m-11 4h10"/></svg>
+                        </span>
+                        <h4>POS System Development</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="M12 21h8"/></svg>
+                        </span>
+                        <h4>Graphic Design</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 8 9 8 9s8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <h4>Brand Identity &amp; Logo Design</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+                        </span>
+                        <h4>UI/UX Design</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+                        </span>
+                        <h4>Social Media Design</h4>
+                    </article>
+                    <article class="studio__service reveal">
+                        <span class="studio__service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/><path d="M16 7h3v3"/></svg>
+                        </span>
+                        <h4>Business Digital Solutions</h4>
+                    </article>
+                </div>
+
+                <div class="studio__contact reveal">
+                    <div class="studio__contact-intro">
+                        <p class="eyebrow">GET IN TOUCH</p>
+                        <h3>Connect with the studio</h3>
+                    </div>
+                    <div class="studio__contact-links">
+                        <a href="mailto:hesodevixstudio@gmail.com">
+                            <span>Email</span>
+                            <b>hesodevixstudio@gmail.com</b>
+                        </a>
+                        <a href="https://wa.me/923420401494" target="_blank" rel="noopener noreferrer">
+                            <span>WhatsApp</span>
+                            <b>+92 342 0401494</b>
+                        </a>
+                        <a href="https://hesodevixstudio.com" target="_blank" rel="noopener noreferrer">
+                            <span>Website</span>
+                            <b>hesodevixstudio.com</b>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ============================ SKILLS ============================ -->
         <section id="skills" class="section">
             <div class="section__inner">
                 <div class="section__head reveal">
-                    <p class="eyebrow eyebrow--center">02 / Technology</p>
+                    <p class="eyebrow eyebrow--center">03 / Technology</p>
                     <h2>The stack<br><span class="accent-green">I build with.</span></h2>
                     <p class="lead">
                         Sixteen tools I actually reach for — from markup and databases to the design suite.
@@ -432,7 +548,7 @@
         <section id="services" class="section">
             <div class="section__inner">
                 <div class="section__head reveal">
-                    <p class="eyebrow eyebrow--center">03 / Services</p>
+                    <p class="eyebrow eyebrow--center">04 / Services</p>
                     <h2>What I can<br><span class="accent-green">build for you.</span></h2>
                     <p class="lead">Eight services, one workflow — from the first brand idea to the deployed build.
                     </p>
@@ -564,7 +680,7 @@
         <section id="process" class="section pinsec" data-pin>
             <div class="section__inner">
                 <div class="section__head reveal">
-                    <p class="eyebrow eyebrow--center">04 / Process</p>
+                    <p class="eyebrow eyebrow--center">05 / Process</p>
                     <h2>How the work<br><span class="accent-green">gets made.</span></h2>
                     <p class="lead">Five stages, no mystery. You always know what is happening and why.</p>
                     <div class="rule"></div>
@@ -616,7 +732,7 @@
         <section id="projects" class="section pinsec" data-pin>
             <div class="section__inner">
                 <div class="section__head reveal">
-                    <p class="eyebrow eyebrow--center">05 / Selected Work</p>
+                    <p class="eyebrow eyebrow--center">06 / Selected Work</p>
                     <h2>Case studies,<br><span class="accent-green">not screenshots.</span></h2>
                     <p class="lead">Three live builds. Open any of them for the full breakdown.</p>
                     <div class="rule"></div>
@@ -635,7 +751,8 @@
                         <div class="case__shot">
                             <span class="case__tag">Business Website</span>
                             <img src="assets/img/projects/business-dashboard.webp"
-                                alt="Modern Business Website project interface" width="1400" height="998"
+                                srcset="assets/img/responsive/business-dashboard-600.webp 600w, assets/img/responsive/business-dashboard-900.webp 900w, assets/img/responsive/business-dashboard-1120.webp 1120w, assets/img/projects/business-dashboard.webp 1400w"
+                                sizes="(max-width: 680px) 84vw, 560px" alt="Modern Business Website project interface" width="1400" height="998"
                                 loading="lazy" decoding="async">
                             <span class="case__no">01</span>
                         </div>
@@ -668,7 +785,8 @@
                         <div class="case__shot">
                             <span class="case__tag">Web Application</span>
                             <img src="assets/img/projects/interactive-dashboard.webp"
-                                alt="Interactive Dashboard project interface" width="1400" height="934"
+                                srcset="assets/img/responsive/interactive-dashboard-600.webp 600w, assets/img/responsive/interactive-dashboard-900.webp 900w, assets/img/responsive/interactive-dashboard-1120.webp 1120w, assets/img/projects/interactive-dashboard.webp 1400w"
+                                sizes="(max-width: 680px) 84vw, 560px" alt="Interactive Dashboard project interface" width="1400" height="934"
                                 loading="lazy" decoding="async">
                             <span class="case__no">02</span>
                         </div>
@@ -735,7 +853,7 @@
         <section id="why" class="section">
             <div class="section__inner">
                 <div class="section__head reveal">
-                    <p class="eyebrow eyebrow--center">06 / Why Work With Me</p>
+                    <p class="eyebrow eyebrow--center">07 / Why Work With Me</p>
                     <h2>The difference is<br><span class="accent-green">in the details.</span></h2>
                     <p class="lead">Seven things I treat as non-negotiable on every project.</p>
                     <div class="rule"></div>
@@ -791,7 +909,7 @@
 
             <div class="section__inner contact__grid">
                 <div class="reveal reveal--left">
-                    <p class="eyebrow">07 / Contact</p>
+                    <p class="eyebrow">08 / Contact</p>
                     <h2>Let's Build Something <em>Exceptional.</em></h2>
                     <p class="lead">
                         Have a project idea, a website requirement, or a brand that needs a face? Tell me about it —
@@ -952,6 +1070,7 @@
 
             <nav class="foot__links" aria-label="Footer">
                 <a href="#about" data-cursor="link">About</a>
+                <a href="#experience" data-cursor="link">Experience</a>
                 <a href="#skills" data-cursor="link">Skills</a>
                 <a href="#services" data-cursor="link">Services</a>
                 <a href="#projects" data-cursor="link">Projects</a>
@@ -961,6 +1080,14 @@
             <p class="foot__meta">&copy; <span id="year">2026</span> Amjad Ali — designed &amp; built from scratch.</p>
         </div>
     </footer>
+
+    <a class="wa-float" href="https://wa.me/923436151084?text=Hello%20Amjad%21%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20with%20you."
+        target="_blank" rel="noopener noreferrer" aria-label="Chat with me on WhatsApp" aria-describedby="waTooltip">
+        <svg class="wa-float__icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M380.9 97.1C339 55.2 283.2 32 223.9 32 101.1 32 1.1 132 1.1 254.8c0 39.2 10.2 77.5 29.6 111.2L0 480l117.1-30.7c32.3 17.6 68.7 26.9 106.6 26.9h.1c122.8 0 224.8-100 224.8-222.8 0-59.3-25.8-115-67.7-156.3zM223.8 438.7c-33.4 0-66.1-9-94.6-26l-6.8-4-69.5 18.2 18.5-67.8-4.4-7c-18.4-29.3-28.1-63.1-28.1-97.3 0-100.9 82.1-183 183.1-183 48.9 0 94.9 19.1 129.4 53.6s57.1 80.5 57.1 129.4c0 100.9-83.2 183-184.7 183zm100.6-137.3c-5.5-2.8-32.6-16.1-37.7-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.7-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.6 22.7 57.3c2.8 3.7 39.1 59.7 94.8 83.7 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.6-13.3 37.2-26.2 4.6-12.9 4.6-24 3.2-26.2-1.4-2.3-5.1-3.7-10.6-6.5z" />
+        </svg>
+        <span class="wa-float__tooltip" id="waTooltip" role="tooltip">Chat with me on WhatsApp</span>
+    </a>
 
     <!-- ============================ CASE STUDY OVERLAY ============================ -->
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
@@ -979,7 +1106,7 @@
             </button>
 
             <div class="modal__shot">
-                <img id="modalImg" src="assets/img/projects/business-dashboard.webp" alt="" width="1400" height="998"
+                <img id="modalImg" src="assets/img/projects/business-dashboard.webp" alt="" width="1400" height="998" loading="lazy"
                     decoding="async">
             </div>
 
@@ -1019,12 +1146,7 @@
             </div>
         </div>
     </div>
-
-    <script src="js/core.js" defer></script>
-    <script src="js/scene.js" defer></script>
-    <script src="js/interactions.js" defer></script>
-    <script src="js/scroll.js" defer></script>
-    <script src="js/ui.js" defer></script>
+<script src="js/ui.js" defer></script>
 
 </body>
 

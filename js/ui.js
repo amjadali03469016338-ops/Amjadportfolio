@@ -4,15 +4,73 @@
 (function (w) {
     "use strict";
 
-    var AA = w.AA;
-    if (!AA) return;
-
     /* ======================================================================
        Navbar reveal on first paint
        ====================================================================== */
     function navIn() {
         var nav = document.getElementById("nav");
         if (nav) requestAnimationFrame(function () { nav.classList.add("is-in"); });
+    }
+
+    function initSectionSpy() {
+        var links = [].slice.call(document.querySelectorAll(".nav__link"));
+        var drawerLinks = [].slice.call(document.querySelectorAll("[data-drawer-link]"));
+        var sections = links.map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        }).filter(Boolean);
+        var nav = document.getElementById("nav");
+        var queued = false;
+        var tops = [];
+        var activeIndex = -1;
+        var stuck = null;
+        if (!sections.length) return;
+
+        function update() {
+            queued = false;
+            var probe = (w.scrollY || document.documentElement.scrollTop) + 140;
+            var nextIndex = 0;
+            for (var i = 1; i < tops.length; i++) {
+                if (tops[i] <= probe) nextIndex = i;
+                else break;
+            }
+            if (nextIndex !== activeIndex) {
+                activeIndex = nextIndex;
+                var id = "#" + sections[activeIndex].id;
+                links.forEach(function (link) {
+                    var selected = link.getAttribute("href") === id;
+                    link.classList.toggle("is-active", selected);
+                    if (selected) link.setAttribute("aria-current", "true");
+                    else link.removeAttribute("aria-current");
+                });
+                drawerLinks.forEach(function (link) {
+                    link.classList.toggle("is-active", link.getAttribute("href") === id);
+                });
+            }
+            var nextStuck = (w.scrollY || 0) > 40;
+            if (nav && nextStuck !== stuck) {
+                stuck = nextStuck;
+                nav.classList.toggle("is-stuck", stuck);
+            }
+        }
+
+        function measure() {
+            var y = w.scrollY || document.documentElement.scrollTop;
+            tops = sections.map(function (section) {
+                return section.getBoundingClientRect().top + y;
+            });
+            update();
+        }
+
+        function schedule() {
+            if (queued) return;
+            queued = true;
+            w.requestAnimationFrame(update);
+        }
+        w.addEventListener("scroll", schedule, { passive: true });
+        w.addEventListener("resize", measure, { passive: true });
+        w.addEventListener("load", measure, { once: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+        measure();
     }
 
     /* ======================================================================
@@ -31,11 +89,6 @@
             drawer.setAttribute("aria-hidden", String(!v));
             document.body.style.overflow = v ? "hidden" : "";
 
-            /* stagger the links in */
-            var links = drawer.querySelectorAll("a");
-            [].forEach.call(links, function (a, i) {
-                a.style.transitionDelay = v ? (60 + i * 42) + "ms" : "0ms";
-            });
         }
 
         burger.addEventListener("click", function () {
@@ -171,7 +224,7 @@
 
             /* focus trap */
             if (e.key === "Tab") {
-                var f = card.querySelectorAll('a[href], button:not([disabled])');
+                var f = [].filter.call(modal.querySelectorAll('a[href]:not([hidden]), button:not([disabled]):not([hidden])'), function (el) { return el.getClientRects().length > 0; });
                 if (!f.length) return;
                 var first = f[0], last = f[f.length - 1];
                 if (e.shiftKey && document.activeElement === first) {
@@ -183,50 +236,11 @@
         });
     }
 
-    /* ======================================================================
-       Stat counters
-       ====================================================================== */
+    /* Counters are static text, so they do not run per-frame animations. */
     function initCounters() {
-        var nums = [].slice.call(document.querySelectorAll("[data-count]"));
-        if (!nums.length) return;
-
-        function snap(el) {
+        [].forEach.call(document.querySelectorAll("[data-count]"), function (el) {
             el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || "");
-        }
-
-        function run(el) {
-            var target = parseFloat(el.getAttribute("data-count")) || 0;
-            var suffix = el.getAttribute("data-suffix") || "";
-
-            if (AA.reduced()) { snap(el); return; }
-
-            var dur = 1500;
-            var t0 = null;
-
-            function step(now) {
-                if (t0 === null) t0 = now;
-                var p = Math.min(1, (now - t0) / dur);
-                /* easeOutExpo — fast settle, no bounce */
-                var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-                el.textContent = Math.round(target * e) + suffix;
-                if (p < 1) requestAnimationFrame(step);
-                else el.textContent = target + suffix;
-            }
-
-            requestAnimationFrame(step);
-        }
-
-        if (!("IntersectionObserver" in w)) { nums.forEach(snap); return; }
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-                if (!en.isIntersecting) return;
-                run(en.target);
-                io.unobserve(en.target);
-            });
-        }, { threshold: 0.5 });
-
-        nums.forEach(function (el) { io.observe(el); });
+        });
     }
 
     /* ======================================================================
@@ -267,7 +281,7 @@
 
         function validate() {
             clearErrors();
-            var name = form.name, mail = form.email, subj = form.subject, msg = form.message;
+            var name = form.elements.namedItem("name"), mail = form.elements.namedItem("email"), subj = form.elements.namedItem("subject"), msg = form.elements.namedItem("message");
             var bad = false;
 
             if (!name.value.trim()) { fail(name, "Required"); bad = true; }
@@ -349,8 +363,15 @@
         });
     }
 
+    function initYear() {
+        var year = document.getElementById("year");
+        if (year) year.textContent = String(new Date().getFullYear());
+    }
+
     function boot() {
         navIn();
+        initSectionSpy();
+        initYear();
         initDrawer();
         initModal();
         initCounters();
